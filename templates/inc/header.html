@@ -1,0 +1,42 @@
+{% load static %}
+
+<header class="p-3 mb-3 border-bottom">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+        <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 link-body-emphasis text-decoration-none">
+          <img src="{% static 'logo.png' %}" style="height: 35px; padding-right: 30px;">
+        </a>
+
+        <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+
+{#          <li><a href="#" class="nav-link px-2 link-body-emphasis">Inventory</a></li>#}
+{#          <li><a href="#" class="nav-link px-2 link-body-emphasis">Customers</a></li>#}
+{#          <li><a href="#" class="nav-link px-2 link-secondary">Products</a></li>#}
+        </ul>
+
+        <div class="dropdown text-end">
+          <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+              {% if user.first_name or user.last_name %}
+                  {{ user.first_name }} {{ user.last_name }}
+              {% else %}
+                  {{ user }}
+              {% endif %}
+          </a>
+          <ul class="dropdown-menu text-small">
+{#            <li><a class="dropdown-item" href="#">New project...</a></li>#}
+{#            <li><a class="dropdown-item" href="#">Settings</a></li>#}
+              {% if user.is_staff %}
+                  <li><a class="dropdown-item" href="/admin">Админ панель</a></li>
+              {% endif %}
+{#            <li><hr class="dropdown-divider"></li>#}
+            <li>
+                <form action="{% url 'logout' %}" method="post">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item">Выйти</button>
+                </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>

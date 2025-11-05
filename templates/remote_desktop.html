@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    {% load static %}
+        <script src="{% static 'guacamole-common-js/guacamole.min.js' %}"></script>
+        <div id="guacamole-container"></div>
+
+        <script>
+            var connectionParams = {{ connection_params|json_script:"connection_params" }};
+            var client = new Guacamole.Client(
+                new Guacamole.HTTPTunnel("guacamole/tunnel") // Adjust tunnel path
+            );
+
+            Guacamole.bind(document.getElementById("guacamole-container"), client);
+
+            client.onblur = function() { client.sendKeyEvent(false, 0); };
+            client.onfocus = function() { client.sendKeyEvent(true, 0); };
+
+            client.connect(connectionParams.protocol + "?hostname=" + connectionParams.hostname +
+                           "&username=" + connectionParams.username + "&password=" + connectionParams.password);
+
+            // ... other event handlers and error handling
+        </script>
+</head>
+<body>
+
+</body>
+</html>
