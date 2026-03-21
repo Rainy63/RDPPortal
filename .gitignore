@@ -1,2 +1,5 @@
 /.venv/
 /.idea/
+/docker/
+/docker-compose.yml
+/Dockerfile
