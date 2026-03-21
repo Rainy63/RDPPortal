@@ -41,7 +41,8 @@ INSTALLED_APPS = [
     "bootstrap5",
     'servers',
     'rdp',
-    'profiles'
+    'profiles',
+    'vpn'
 ]
 
 MIDDLEWARE = [

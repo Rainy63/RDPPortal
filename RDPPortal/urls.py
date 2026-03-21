@@ -23,5 +23,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('auth/', include('profiles.urls')),
     path('rdp/', include('rdp.urls')),
+    path('servers/', include('servers.urls')),
     path('', index, name='index'),
 ]

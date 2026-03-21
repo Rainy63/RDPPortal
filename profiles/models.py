@@ -5,6 +5,8 @@ from rdp.models import Rdp
 
 class Profile(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name="Пользователь")
+    login = models.CharField('Имя пользователя', max_length=100, blank=True)
+    password = models.CharField('Пароль', max_length=100, blank=True)
     telegram = models.CharField(verbose_name='Телеграм', max_length=50, blank=True, help_text='Тег телеграм без @')
     rdp = models.ManyToManyField(Rdp, verbose_name="Рабочие столы", blank=True,)
 

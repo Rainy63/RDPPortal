@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404
 from profiles.models import Profile
@@ -16,7 +17,8 @@ def rdp_list(request):
         if form.is_valid():
             cd = form.cleaned_data
             q = cd.get('q')
-            results = Rdp.objects.filter(profile=profile, enabled=True, name__icontains=cd.get('q'))
+            results = (Rdp.objects.filter(profile=profile, enabled=True, name__icontains=cd.get('q')) |
+                       Rdp.objects.filter(profile=profile, enabled=True, server__ip__icontains=cd.get('q')))
     else:
         results = Rdp.objects.filter(profile=profile, enabled=True)
 
@@ -43,6 +45,7 @@ def translit_russian(text):
 
 def rdp_file(request, rdp_id):
     rdp = get_object_or_404(Rdp, id=rdp_id)
+    profile = get_object_or_404(Profile, user=request.user)
 
     rdp_content = f"""winposstr:s:0,1,0,0,1920,1080
 session bpp:i:32
@@ -64,7 +67,7 @@ authentication level:i:0
 enablecredsspsupport:i:1
 prompt for credentials:i:0
 negotiate security layer:i:1
-username:s:
+username:s:{profile.login}
 domain:s:
 remoteapplicationmode:i:0
 alternate shell:s:
